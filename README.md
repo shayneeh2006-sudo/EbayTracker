@@ -13,24 +13,32 @@ npm run preview
 
 Open http://127.0.0.1:4173/?demo=1. All demo records are fictional. Demo edits are saved only in your browser.
 
-## Connect the live app on Netlify
+## Connect the live app on Netlify (no Google login on the website)
 
-1. Import this GitHub repository into Netlify when you are ready to deploy. The repository includes `netlify.toml`; the publish folder is `public`, with no build command.
-2. In Google Cloud Console, create/select a Google Cloud project, enable the **Google Sheets API**, and configure an OAuth consent screen. Use External audience for personal Gmail accounts. Add your two authorized Gmail accounts as test users if your app is in testing.
-3. Create a **Web application** OAuth client. Add the exact authorized redirect URI: `https://YOUR-SITE.netlify.app/api/callback` (or your actual custom domain).
-4. In Netlify's environment variables, configure the following values privately. Do not put these in GitHub or the frontend:
+The dashboard has one shared access password. Both family members can use it on any device; their browser retains a secure session for 30 days. Google authorization is needed once by the spreadsheet owner, not by every dashboard user. The existing email automation can continue updating the original spreadsheet.
+
+### 1. Deploy a private Google Sheets bridge
+
+1. Open [Google Apps Script](https://script.google.com/) as the spreadsheet owner and create a **New project**. Paste the contents of [google-apps-script/Code.gs](google-apps-script/Code.gs) into the editor.
+2. In the editor, click **Services +**, choose **Google Sheets API**, and click Add. If using a custom Cloud project, also enable the Sheets API there.
+3. Open Project Settings → Script properties. Add `SHEET_ID` (the original spreadsheet ID between /d/ and /edit in its URL) and `BRIDGE_SECRET` (a newly generated random secret of at least 32 characters; e.g. output of `openssl rand -hex 32`). Keep both out of the repository.
+4. Deploy → New deployment → Web app. Choose **Execute as: Me** and **Who has access: Anyone**. Authorize Google once, then copy the web app URL ending in `/exec`. The bridge rejects unsigned requests before reading any data. Never share its secret or make the Spreadsheet public.
+
+### 2. Set the Netlify environment variables
+
+In your existing project, open **Project configuration → Environment variables**. Add these values for production, with Functions scope (or all scopes if Functions cannot be selected), and mark secrets as secret. Do not commit them to this repository.
 
 | Variable | Value |
 |---|---|
-| `APP_ORIGIN` | Your exact HTTPS site origin, without a trailing slash |
-| `GOOGLE_CLIENT_ID` | Google Web OAuth client ID |
-| `GOOGLE_CLIENT_SECRET` | Google Web OAuth client secret |
-| `GOOGLE_SHEET_ID` | Existing spreadsheet ID (between /d/ and /edit in its URL) |
-| `ALLOWED_EMAILS` | Your two authorized Google email addresses, comma-separated |
-| `SESSION_SECRET` | Random secret of at least 32 characters, e.g. output of `openssl rand -hex 32` |
+| `APP_ORIGIN` | Exact HTTPS site origin, no trailing slash |
+| `TRACKER_PASSWORD` | Your chosen strong shared password (12 characters minimum; use a longer random password) |
+| `SESSION_SECRET` | Independent random secret at least 32 characters |
+| `SHEETS_BRIDGE_URL` | Your Apps Script web app URL ending in /exec |
+| `SHEETS_BRIDGE_SECRET` | Exact same random secret as BRIDGE_SECRET in Apps Script |
 
-5. Ensure both email addresses have Editor permission on your existing spreadsheet. Sign in with Google and authorize Sheets access. This version uses each user's Google authorization rather than a service-account key. If Google OAuth is in test mode, test users may have to sign in again after seven days. The API rejects anyone not on the server-side allowlist.
-6. Deploy once the required configuration is in place. Verify the dashboard against the actual spreadsheet and test edits on a nonessential order.
+Old GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_SHEET_ID and ALLOWED_EMAILS variables are no longer needed. Remove them if unused. Deploy once after the settings are saved; environment values are captured per deploy. Enter the shared password on the website to access the live dashboard. Changing the password invalidates previous sessions.
+
+Until configured, actual data remains unavailable; the fictional demo continues to work.
 
 ## Features
 
@@ -38,7 +46,7 @@ Open http://127.0.0.1:4173/?demo=1. All demo records are fictional. Demo edits a
 - Edit order ownership, item acquisition costs, delivery status/date, and notes.
 - Log owner payouts and additional expenses separately from eBay payouts.
 - Refreshes on request, when the page becomes visible, and once per minute while open (no background polling if the page is hidden).
-- Signed-in sessions use encrypted, HttpOnly, Secure cookies. Google access is limited in the code to the configured sheet. Input is validated, writes target specific cells, and Google Sheets values are written in RAW mode. No buyer personal data is loaded.
+- Signed-in sessions use encrypted, HttpOnly, Secure cookies. The bridge verifies HMAC signatures, timestamps and replay nonces; Google access is limited in the code to the configured sheet. Input is validated, writes target specific cells, and Google Sheets values are written in RAW mode. No buyer personal data is loaded.
 - Live access fails closed until configured. No genuine sales data or credentials are committed to this repository.
 
 ## Required sheet schema

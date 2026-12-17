@@ -14,9 +14,13 @@
       <div class="brand"><span class="brand-mark">L</span><span>Ledger<span class="brand-sub">EBAY SALES</span></span></div>
       <h1>Welcome back.</h1>
       <p>Manage orders, track shipments, and see exactly what you and Dad have earned.</p>
-      <a class="button primary full" href="/api/login">Continue with Google <span aria-hidden="true">↗</span></a>
+      <form id="login-form">
+        <label for="access-password">Access password</label>
+        <input id="access-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your shared password" required maxlength="1024">
+        <button class="button primary full" type="submit">Open workspace <span aria-hidden="true">→</span></button>
+      </form>
       <button class="button ghost full" id="demo-enter">Explore demo</button>
-      <p class="login-note" id="login-message">Private access for authorized accounts only.</p>
+      <p class="login-note" id="login-message">Private workspace · No Google sign-in required.</p>
     </div>
   </main>
   <div id="shell" class="shell" hidden>
