@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101010">
+  <title>Ledger — eBay Sales</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <main id="login" class="login-shell" hidden>
+    <div class="login-panel">
+      <div class="brand"><span class="brand-mark">L</span><span>Ledger<span class="brand-sub">EBAY SALES</span></span></div>
+      <h1>Welcome back.</h1>
+      <p>Manage orders, track shipments, and see exactly what you and Dad have earned.</p>
+      <a class="button primary full" href="/api/login">Continue with Google <span aria-hidden="true">↗</span></a>
+      <button class="button ghost full" id="demo-enter">Explore demo</button>
+      <p class="login-note" id="login-message">Private access for authorized accounts only.</p>
+    </div>
+  </main>
+  <div id="shell" class="shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">L</span><span>Ledger<span class="brand-sub">EBAY SALES</span></span></div>
+      <div class="workspace"><span class="workspace-icon">✦</span><span><b>Family resale</b><small>Shared workspace</small></span></div>
+      <div class="nav-heading">Workspace</div>
+      <nav id="nav" aria-label="Workspace navigation"></nav>
+      <div class="side-bottom">
+        <div class="connection"><span class="dot"></span><div><b id="sync-label">Connected</b><small id="sync-detail">Google Sheets</small></div></div>
+        <button class="button ghost full" id="logout">Sign out</button>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <div class="top-left"><button class="icon-button menu-button" id="menu" aria-label="Open navigation">☰</button><span id="breadcrumb">Workspace / Overview</span></div>
+        <div class="top-actions"><button id="refresh" class="button secondary compact"><span class="refresh-icon">↻</span> <span>Refresh</span></button><button class="avatar" id="account" aria-label="Current account">L</button></div>
+      </header>
+      <div class="content" id="content"></div>
+    </div>
+  </div>
+  <dialog id="dialog"><div id="dialog-content"></div></dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

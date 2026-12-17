@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+.netlify/
+node_modules/
+*.pem
+*.key
+*.local.json
+.DS_Store
