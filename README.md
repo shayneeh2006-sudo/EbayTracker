@@ -38,7 +38,7 @@ In your existing project, open **Project configuration → Environment variables
 
 Old GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_SHEET_ID and ALLOWED_EMAILS variables are no longer needed. Remove them if unused. Deploy once after the settings are saved; environment values are captured per deploy. Enter the shared password on the website to access the live dashboard. Changing the password invalidates previous sessions.
 
-Until configured, actual data remains unavailable; the fictional demo continues to work.
+Before connecting the Sheets bridge, the production dashboard can display an authenticated, read-only import from a compressed JSON snapshot in the private production-only TRACKER_SNAPSHOT_PROD environment variable. The snapshot contains actual imported orders, transactions and a dated balance snapshot. Live tracking, automatic refresh and shared editing are not available in snapshot mode; the Sheets bridge takes precedence when connected. No customer names, private sale records or credentials are committed in this repository.
 
 ## Features
 
