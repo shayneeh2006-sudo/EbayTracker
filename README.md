@@ -40,6 +40,8 @@ Old GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_SHEET_ID and ALLOWED_EMAILS v
 
 Before connecting the Sheets bridge, the production dashboard can display an authenticated, read-only import from a compressed JSON snapshot in the private production-only TRACKER_SNAPSHOT_PROD environment variable. The snapshot contains actual imported orders, transactions and a dated balance snapshot. Live tracking, automatic refresh and shared editing are not available in snapshot mode; the Sheets bridge takes precedence when connected. No customer names, private sale records or credentials are committed in this repository.
 
+Shipment refreshes reconcile by existing eBay order ID rather than by shipping label. A manifest without a carrier acceptance scan is recorded as `Label created`, with the original manifest status noted. Imported shipment changes do not imply that a payout was released; historical balance and payout records retain their own dates and evidence.
+
 ## Features
 
 - Overview, owner-specific views, order search and status/owner filters.
